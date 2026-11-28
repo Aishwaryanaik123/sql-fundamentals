@@ -1,0 +1,43 @@
+// ============ DATE TABLE (Modeling > New table) ============
+Date = 
+ADDCOLUMNS(
+    CALENDAR(DATE(2023,1,1), DATE(2025,12,31)),
+    "Year", YEAR([Date]),
+    "Month No", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM")
+)
+// Then: Model view -> drag Date[Date] onto orders_for_powerbi[order_date]
+// Select Month column -> Column tools -> Sort by column -> Month No
+
+// ============ MEASURES (Modeling > New measure) ============
+Total Sales = SUM(orders_for_powerbi[sales_inr])
+
+Total Profit = SUM(orders_for_powerbi[profit_inr])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales])
+
+Total Orders = DISTINCTCOUNT(orders_for_powerbi[order_id])
+
+Return Rate % = DIVIDE(SUM(orders_for_powerbi[is_returned]), [Total Orders])
+
+Avg Order Value = 
+DIVIDE([Total Sales], CALCULATE([Total Orders], orders_for_powerbi[is_returned] = 0))
+
+Avg Rating = AVERAGE(orders_for_powerbi[customer_rating])
+
+Avg Delivery Days = AVERAGE(orders_for_powerbi[delivery_days])
+
+Avg Discount % = DIVIDE(AVERAGE(orders_for_powerbi[discount_pct]), 100)
+
+Loss-Making Orders % = 
+DIVIDE(CALCULATE([Total Orders], orders_for_powerbi[profit_inr] < 0), [Total Orders])
+
+Festive Sales Share % = 
+DIVIDE(CALCULATE([Total Sales], orders_for_powerbi[month] IN {10, 11}), [Total Sales])
+
+Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+
+Sales YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+
+// Format: Total Sales -> Currency (use Indian Rupee symbol) ; % measures -> Percentage 1 decimal

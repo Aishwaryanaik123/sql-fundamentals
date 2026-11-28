@@ -1,0 +1,4 @@
+segment,orders,sales,profit,return_rate,avg_rating,avg_delivery,avg_discount,margin_pct
+Consumer,8373,35414958.0,8902481.46,9.08,3.84,3.46,16.33,25.14
+Corporate,1424,6035071.0,1572074.4,8.92,3.8,3.55,16.23,26.05
+Small Business,2203,9280222.0,2412370.97,8.85,3.83,3.44,16.08,25.99

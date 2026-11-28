@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian E-commerce Dashboard 2023–2025</title>
+<style>
+:root{--blue:#1F4E79;--orange:#E07A1F;--green:#2E8B57;--red:#C0392B;--grey:#8D99A6;--ink:#1F2933;--mut:#52606D;--line:#E4E7EB;--bg:#F3F5F8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+header{background:var(--blue);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{font-size:18px;margin:0;font-weight:600}
+header small{opacity:.8}
+nav{display:flex;gap:4px}
+nav button{background:transparent;border:0;color:#fff;padding:8px 14px;font:inherit;cursor:pointer;border-radius:4px 4px 0 0;opacity:.75}
+nav button.on{background:var(--bg);color:var(--blue);opacity:1;font-weight:600}
+.wrap{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:14px 20px;max-width:1500px;margin:auto}
+aside{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;height:fit-content;position:sticky;top:8px}
+aside h3{margin:0 0 8px;font-size:13px}
+aside label{display:block;font-size:11px;color:var(--mut);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.4px}
+select{width:100%;padding:6px;border:1px solid #CBD2D9;border-radius:4px;font:inherit;background:#fff}
+button.reset{margin-top:14px;width:100%;padding:7px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:4px;cursor:pointer;font:inherit}
+button.reset:hover{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:4px}
+.chip{background:#DCE8F3;color:var(--blue);padding:3px 9px;border-radius:12px;font-size:12px;cursor:pointer}
+.chip:after{content:" ×"}
+.page{display:none}.page.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;border-top:3px solid var(--blue)}
+.kpi .v{font-size:24px;font-weight:600;color:var(--blue)}
+.kpi .l{color:var(--mut);font-size:12px;margin-top:2px}
+.kpi.warn{border-top-color:var(--red)}.kpi.warn .v{color:var(--red)}
+.kpi.ok{border-top-color:var(--green)}.kpi.ok .v{color:var(--green)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+.grid .wide{grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.card h2{font-size:14px;margin:0 0 2px}
+.card p.ins{margin:0 0 10px;color:var(--mut);font-size:11.5px;font-style:italic}
+.hb{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:8px;padding:3px 4px;border-radius:4px}
+.hb.click{cursor:pointer}.hb.click:hover{background:#F0F4F8}.hb.act{background:#DCE8F3}
+.hb .lab{font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .trk{position:relative;height:16px;background:#F5F7FA;border-radius:3px}
+.hb .bar{position:absolute;top:0;height:100%;border-radius:3px}
+.hb .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#52606D}
+.hb .val{font-size:12px;font-weight:600}
+table.heat{border-collapse:collapse;width:100%;font-size:12px}
+table.heat th{font-weight:600;color:var(--mut);padding:5px;text-align:center}
+table.heat td{padding:7px 4px;text-align:center;border:2px solid #fff}
+table.heat td.rh{text-align:right;font-weight:500;background:none;padding-right:8px;white-space:nowrap}
+svg text{font-family:inherit}
+.foot{color:var(--mut);font-size:11px;text-align:center;padding:6px 0 18px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.hb{grid-template-columns:100px 1fr 70px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Indian E-commerce Performance Dashboard</h1><small>Orders Jan 2023 – Dec 2025 · 12,000 orders · synthetic dataset</small></div>
+  <nav id="tabs">
+    <button class="on" data-p="p1">Executive Overview</button>
+    <button data-p="p2">Profit &amp; Discounts</button>
+    <button data-p="p3">Returns &amp; Delivery</button>
+  </nav>
+</header>
+<div class="wrap">
+<aside>
+  <h3>Filters</h3>
+  <label>Year</label><select id="s_year"></select>
+  <label>Region</label><select id="s_region"></select>
+  <label>Category</label><select id="s_cat"></select>
+  <label>Payment method</label><select id="s_pay"></select>
+  <button class="reset" id="reset">Reset all filters</button>
+  <p style="color:var(--mut);font-size:11px;margin-top:14px">Tip: click any bar (category, city, payment, tier) to cross-filter the whole page.</p>
+</aside>
+<main>
+<div class="chips" id="chips"></div>
+
+<section class="page on" id="p1">
+  <div class="kpis" id="k1"></div>
+  <div class="grid">
+    <div class="card wide"><h2>Monthly net sales</h2><p class="ins">Insight (full data): Oct–Nov festive season brings 25% of all sales; growth ≈ 23% per year.</p><div id="c_line"></div></div>
+    <div class="card"><h2>Net sales by category</h2><p class="ins">Insight: Electronics is 63% of sales.</p><div id="c_cat"></div></div>
+    <div class="card"><h2>Top 10 cities by net sales</h2><p class="ins">Insight: top 5 cities = 56% of sales.</p><div id="c_city"></div></div>
+    <div class="card"><h2>Orders by payment method</h2><p class="ins">Insight: UPI leads; Cash on Delivery is 20% of orders.</p><div id="c_payo"></div></div>
+    <div class="card"><h2>Net sales by region</h2><p class="ins">Insight: South is the largest region (36.5%).</p><div id="c_reg"></div></div>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div class="kpis" id="k2"></div>
+  <div class="grid">
+    <div class="card"><h2>Profit margin by discount band</h2><p class="ins">Insight (full data): discounts above 30% push margin below zero.</p><div id="c_disc"></div></div>
+    <div class="card"><h2>Profit margin by category</h2><p class="ins">Insight: Electronics earns 15.7% vs Beauty 54%.</p><div id="c_catm"></div></div>
+    <div class="card wide"><h2>Margin heatmap: category × discount band</h2><p class="ins">Green = profitable, red = loss. Deep discounts hurt every category.</p><div id="c_heat"></div></div>
+    <div class="card wide"><h2>Festive (Oct–Nov) vs regular months</h2><p class="ins">Insight: festive months sell more but at a lower margin because of deeper discounts.</p><div id="c_fest"></div></div>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="kpis" id="k3"></div>
+  <div class="grid">
+    <div class="card"><h2>Return rate by payment method</h2><p class="ins">Insight (full data): Cash on Delivery 14.9% vs UPI 7.3%.</p><div id="c_payr"></div></div>
+    <div class="card"><h2>Return rate by category</h2><p class="ins">Insight: Fashion has the highest return rate (15.3%).</p><div id="c_catr"></div></div>
+    <div class="card"><h2>Average rating by delivery time</h2><p class="ins">Insight: ratings fall from 3.94 to 3.16 when delivery takes 7+ days.</p><div id="c_rat"></div></div>
+    <div class="card"><h2>Average delivery days by city tier</h2><p class="ins">Insight: Tier-3 cities wait over twice as long as metros.</p><div id="c_tier"></div></div>
+  </div>
+</section>
+<div class="foot">Built with Python (Pandas) + vanilla JavaScript · Data: synthetic Indian e-commerce orders · Works offline</div>
+</main>
+</div>
+<script>
+const DATA = __DATA__;
+const M = DATA.meta, R = DATA.rows;
+const COL = {year:0,month:1,region:2,cat:3,pay:4,city:5,tier:6,disc:7,del:8,ret:9,sales:10,profit:11,rating:12,days:13,dpct:14};
+const LISTS = {year:M.years,region:M.regions,cat:M.cats,pay:M.pays,city:M.cities,tier:M.tiers};
+const NAMES = {year:'Year',region:'Region',cat:'Category',pay:'Payment',city:'City',tier:'Tier'};
+const F = {year:-1,region:-1,cat:-1,pay:-1,city:-1,tier:-1};
+const BLUE='#1F4E79',ORANGE='#E07A1F',GREEN='#2E8B57',RED='#C0392B',GREY='#8D99A6';
+
+const inr = v => { const a=Math.abs(v), s=v<0?'-':''; return a>=1e7? s+'₹'+(a/1e7).toFixed(2)+' Cr' : a>=1e5? s+'₹'+(a/1e5).toFixed(1)+' L' : s+'₹'+Math.round(a).toLocaleString('en-IN'); };
+const pct = v => v.toFixed(1)+'%';
+const num = v => Math.round(v).toLocaleString('en-IN');
+
+function rows(){ return R.filter(r=>{ for(const k in F){ if(F[k]>=0 && r[COL[k]]!==F[k]) return false;} return true; }); }
+function agg(rs,col,n){
+  const a=Array.from({length:n},()=>({o:0,s:0,p:0,r:0,rs:0,rn:0,ds:0,dp:0,l:0}));
+  for(const r of rs){const g=a[r[col]];g.o++;g.s+=r[10];g.p+=r[11];g.r+=r[9];if(r[12]>0){g.rs+=r[12];g.rn++}g.ds+=r[13];g.dp+=r[14];if(r[11]<0)g.l++;}
+  return a;
+}
+const total = rs => agg(rs.map(r=>{const c=r.slice();c[0]=0;return c;}),0,1)[0];
+const mar = g => g.s? g.p/g.s*100 : 0;
+const rr  = g => g.o? g.r/g.o*100 : 0;
+const rat = g => g.rn? g.rs/g.rn : 0;
+const dys = g => g.o? g.ds/g.o : 0;
+
+function kpi(label,val,cls=''){ return `<div class="kpi ${cls}"><div class="v">${val}</div><div class="l">${label}</div></div>`; }
+
+/* horizontal bar chart – supports negative values */
+function hbar(id, items, o={}){
+  const vals=items.map(i=>i.val);
+  let lo=Math.min(0,...vals), hi=Math.max(0,...vals); if(hi===lo) hi=lo+1;
+  const span=hi-lo, zero=(0-lo)/span*100;
+  const html = items.map(i=>{
+    const left=(Math.min(0,i.val)-lo)/span*100, w=Math.abs(i.val)/span*100;
+    const col = i.color || o.color || BLUE;
+    const click = i.fkey ? ' click' : '';
+    const act = i.fkey && F[i.fkey]===i.fid ? ' act' : '';
+    const attr = i.fkey ? ` data-k="${i.fkey}" data-i="${i.fid}"` : '';
+    return `<div class="hb${click}${act}"${attr} title="${i.label}: ${i.text}"><div class="lab">${i.label}</div><div class="trk"><div class="bar" style="left:${left}%;width:${w}%;background:${col}"></div>${lo<0?`<div class="zero" style="left:${zero}%"></div>`:''}</div><div class="val">${i.text}</div></div>`;
+  }).join('');
+  document.getElementById(id).innerHTML = html || '<p style="color:#888">No data for this selection</p>';
+}
+
+function line(id, pts){ // pts: [{x label, v, festive}]
+  const W=720,H=230,L=52,B=28,T=10,Rr=10;
+  const max=Math.max(1,...pts.map(p=>p.v))*1.1, n=pts.length;
+  const X=i=>L+(W-L-Rr)*i/(n-1), Y=v=>T+(H-T-B)*(1-v/max);
+  let g='';
+  for(let k=0;k<=4;k++){const v=max*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="#E4E7EB"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#52606D">${inr(v)}</text>`;}
+  const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  g+=`<path d="${path} L${X(n-1)} ${H-B} L${X(0)} ${H-B} Z" fill="${BLUE}" opacity=".08"/><path d="${path}" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
+  pts.forEach((p,i)=>{ g+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${p.festive?4.5:2.5}" fill="${p.festive?ORANGE:BLUE}"><title>${p.x}: ${inr(p.v)}</title></circle>`; if(i%3===0) g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#52606D">${p.x}</text>`; });
+  g+=`<circle cx="${W-190}" cy="${T+6}" r="4.5" fill="${ORANGE}"/><text x="${W-180}" y="${T+10}" font-size="10" fill="#52606D">Oct–Nov festive months</text>`;
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly net sales line chart">${g}</svg>`;
+}
+
+function heatColor(v){ if(v===null) return '#F5F7FA'; if(v<0){const a=Math.min(1,-v/40);return `rgba(192,57,43,${.15+.7*a})`;} const a=Math.min(1,v/55);return `rgba(46,139,87,${.12+.7*a})`; }
+
+function render(){
+  const rs = rows(), T = total(rs);
+  // slicers sync
+  for(const k of ['year','region','cat','pay']) document.getElementById('s_'+k).value = F[k];
+  // chips
+  document.getElementById('chips').innerHTML = Object.keys(F).filter(k=>F[k]>=0).map(k=>`<span class="chip" data-clear="${k}">${NAMES[k]}: ${LISTS[k][F[k]]}</span>`).join('');
+
+  // ----- page 1
+  document.getElementById('k1').innerHTML = kpi('Net sales',inr(T.s)) + kpi('Total profit',inr(T.p), T.p<0?'warn':'ok') + kpi('Profit margin',pct(mar(T)), mar(T)<0?'warn':'ok') + kpi('Orders',num(T.o)) + kpi('Return rate',pct(rr(T)),'warn') + kpi('Avg order value',inr(T.o-T.r? T.s/(T.o-T.r):0));
+  const mon = Array.from({length:36},()=>0);
+  for(const r of rs) mon[r[0]*12+r[1]-1]+=r[10];
+  const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  line('c_line', mon.map((v,i)=>({x:mn[i%12]+" '"+String(M.years[Math.floor(i/12)]).slice(2), v, festive:(i%12>=9&&i%12<=10)})));
+  const cat=agg(rs,3,M.cats.length);
+  hbar('c_cat', M.cats.map((c,i)=>({label:c,val:cat[i].s,text:inr(cat[i].s),fkey:'cat',fid:i})).sort((a,b)=>b.val-a.val));
+  const cty=agg(rs,5,M.cities.length);
+  hbar('c_city', M.cities.map((c,i)=>({label:c,val:cty[i].s,text:inr(cty[i].s),fkey:'city',fid:i})).sort((a,b)=>b.val-a.val).slice(0,10), {color:BLUE});
+  const pay=agg(rs,4,M.pays.length);
+  hbar('c_payo', M.pays.map((c,i)=>({label:c,val:pay[i].o,text:num(pay[i].o),fkey:'pay',fid:i})).sort((a,b)=>b.val-a.val), {color:ORANGE});
+  const reg=agg(rs,2,M.regions.length);
+  hbar('c_reg', M.regions.map((c,i)=>({label:c,val:reg[i].s,text:inr(reg[i].s),fkey:'region',fid:i})).sort((a,b)=>b.val-a.val));
+
+  // ----- page 2
+  const lossPct = T.o? T.l/T.o*100:0;
+  const fs = rs.filter(r=>r[1]===10||r[1]===11), fsales = fs.reduce((a,r)=>a+r[10],0);
+  document.getElementById('k2').innerHTML = kpi('Profit margin',pct(mar(T)), mar(T)<0?'warn':'ok') + kpi('Loss-making orders',pct(lossPct),'warn') + kpi('Avg discount',pct(T.o?T.dp/T.o:0)) + kpi('Festive share of sales',pct(T.s?fsales/T.s*100:0));
+  const dsc=agg(rs,7,M.discBands.length);
+  hbar('c_disc', M.discBands.map((c,i)=>({label:c+' discount',val:mar(dsc[i]),text:pct(mar(dsc[i])),color:mar(dsc[i])<0?RED:GREEN})));
+  hbar('c_catm', M.cats.map((c,i)=>({label:c,val:mar(cat[i]),text:pct(mar(cat[i])),color:mar(cat[i])<0?RED:GREEN,fkey:'cat',fid:i})).sort((a,b)=>b.val-a.val));
+  // heatmap
+  const hm={}; for(const r of rs){const k=r[3]+'_'+r[7]; (hm[k]=hm[k]||{s:0,p:0,n:0}); hm[k].s+=r[10]; hm[k].p+=r[11]; hm[k].n++;}
+  let t='<table class="heat"><tr><th></th>'+M.discBands.map(b=>`<th>${b}</th>`).join('')+'</tr>';
+  M.cats.forEach((c,ci)=>{ t+=`<tr><td class="rh">${c}</td>`; M.discBands.forEach((b,di)=>{const x=hm[ci+'_'+di]; const v=(x&&x.s>0)? x.p/x.s*100 : null; t+=`<td style="background:${heatColor(v)}" title="${c} / ${b}: ${v===null?'n/a':v.toFixed(1)+'%'}">${v===null?'–':v.toFixed(0)+'%'}</td>`;}); t+='</tr>'; });
+  document.getElementById('c_heat').innerHTML=t+'</table>';
+  // festive vs regular
+  const reg2 = rs.filter(r=>!(r[1]===10||r[1]===11));
+  const gf=total(fs), gr=total(reg2);
+  const avgm = (g,n)=> g.o? g.s/n : 0;
+  document.getElementById('c_fest').innerHTML = `<table class="heat"><tr><th></th><th>Orders</th><th>Net sales</th><th>Avg discount</th><th>Profit margin</th><th>Return rate</th></tr>
+   <tr><td class="rh">Festive (Oct–Nov)</td><td>${num(gf.o)}</td><td>${inr(gf.s)}</td><td>${pct(gf.o?gf.dp/gf.o:0)}</td><td style="background:${heatColor(mar(gf))}">${pct(mar(gf))}</td><td>${pct(rr(gf))}</td></tr>
+   <tr><td class="rh">Regular months</td><td>${num(gr.o)}</td><td>${inr(gr.s)}</td><td>${pct(gr.o?gr.dp/gr.o:0)}</td><td style="background:${heatColor(mar(gr))}">${pct(mar(gr))}</td><td>${pct(rr(gr))}</td></tr></table>`;
+
+  // ----- page 3
+  document.getElementById('k3').innerHTML = kpi('Return rate',pct(rr(T)),'warn') + kpi('Avg rating',rat(T).toFixed(2)+' / 5') + kpi('Avg delivery days',dys(T).toFixed(1)) + kpi('Returned orders',num(T.r));
+  hbar('c_payr', M.pays.map((c,i)=>({label:c,val:rr(pay[i]),text:pct(rr(pay[i])),color:c==='Cash on Delivery'?RED:GREY,fkey:'pay',fid:i})).sort((a,b)=>b.val-a.val));
+  hbar('c_catr', M.cats.map((c,i)=>({label:c,val:rr(cat[i]),text:pct(rr(cat[i])),color:c==='Fashion'?RED:GREY,fkey:'cat',fid:i})).sort((a,b)=>b.val-a.val));
+  const del=agg(rs,8,M.delBands.length);
+  hbar('c_rat', M.delBands.map((c,i)=>({label:c+' delivery',val:rat(del[i]),text:rat(del[i]).toFixed(2),color:i===3?RED:BLUE})));
+  const tr=agg(rs,6,M.tiers.length);
+  hbar('c_tier', M.tiers.map((c,i)=>({label:c,val:dys(tr[i]),text:dys(tr[i]).toFixed(1)+' d',color:i===2?RED:BLUE,fkey:'tier',fid:i})));
+}
+
+/* ---- wiring ---- */
+function fill(id,list){ document.getElementById(id).innerHTML='<option value="-1">All</option>'+list.map((x,i)=>`<option value="${i}">${x}</option>`).join(''); }
+fill('s_year',M.years); fill('s_region',M.regions); fill('s_cat',M.cats); fill('s_pay',M.pays);
+for(const k of ['year','region','cat','pay']) document.getElementById('s_'+k).onchange=e=>{F[k]=+e.target.value;render();};
+document.getElementById('reset').onclick=()=>{for(const k in F)F[k]=-1;render();};
+document.getElementById('tabs').onclick=e=>{ if(!e.target.dataset.p) return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===e.target.dataset.p)); };
+document.querySelector('main').onclick=e=>{
+  const hb=e.target.closest('.hb.click'); if(hb){const k=hb.dataset.k,i=+hb.dataset.i;F[k]=F[k]===i?-1:i;render();return;}
+  const ch=e.target.closest('.chip'); if(ch){F[ch.dataset.clear]=-1;render();} };
+render();
+</script>
+</body>
+</html>

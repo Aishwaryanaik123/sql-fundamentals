@@ -1,0 +1,4 @@
+city_tier,orders,sales,profit,return_rate,avg_rating,avg_delivery,avg_discount,margin_pct
+Metro,7649,32524919.0,8427836.03,8.38,3.91,2.81,16.37,25.91
+Tier-2,3528,14722840.5,3638989.22,9.84,3.77,4.25,16.08,24.72
+Tier-3,823,3482491.5,820101.58,11.42,3.41,6.23,16.21,23.55
